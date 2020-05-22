@@ -1,0 +1,7 @@
+# windows 10 + docker + Airflow + cx_Oracle 筆記
+* cx_Oracle 除了安裝 oracle-instantclient，必須 apt-get install -y libaio1[3]
+
+Ref:
+1. http://intellectualgambols.blogspot.com/2017/09/how-to-run-airflow-in-windows-with.html
+2. https://github.com/puckel/docker-airflow
+3. https://stackoverflow.com/questions/58992954/install-oracle-instant-client-into-docker-container-for-python-cx-oracle
