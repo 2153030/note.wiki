@@ -6,3 +6,13 @@ Ref:
 1. http://intellectualgambols.blogspot.com/2017/09/how-to-run-airflow-in-windows-with.html
 2. https://github.com/puckel/docker-airflow
 3. https://stackoverflow.com/questions/58992954/install-oracle-instant-client-into-docker-container-for-python-cx-oracle
+***
+# Python
+## 處理小數進位
+```
+result['SUM_BONUS_AMT'] = result['SUM_BONUS_AMT'].apply(lambda x: Decimal(str(x)))
+sum_bonus = result['SUM_BONUS_AMT'].sum().quantize(Decimal('.0001'),rounding= ROUND_HALF_UP)
+```
+
+Ref:
+1. https://docs.python.org/2/library/decimal.html
