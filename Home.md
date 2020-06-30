@@ -18,3 +18,11 @@ sum_bonus = result['SUM_BONUS_AMT'].sum().quantize(Decimal('.0001'),rounding= RO
 
 Ref:
 1. https://docs.python.org/2/library/decimal.html
+***
+# Oracle
+## 查詢排程
+```
+select * from all_scheduler_jobs
+```
+* 查詢該schema下的排程
+* 如果有權限: dba_scheduler_jobs
