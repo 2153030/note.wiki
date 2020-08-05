@@ -26,3 +26,21 @@ select * from all_scheduler_jobs
 ```
 * 查詢該schema下的排程
 * 如果有權限: dba_scheduler_jobs
+## 編譯失效，手動編譯
+```
+SELECT object_name,
+       object_type,
+       CASE object_type 
+       WHEN 'PACKAGE' THEN 1
+       WHEN 'PACKAGE BODY' THEN 2
+       WHEN 'TYPE' THEN 1
+       WHEN 'TYPE BODY' THEN 2
+       ELSE 2
+       END AS recompile_order
+  FROM   user_objects
+  WHERE  object_type IN ('TYPE','TYPE BODY','PACKAGE','PACKAGE BODY','FUNCTION','PROCEDURE','TRIGGER','VIEW','MATERIALIZED VIEW','SYNONYM')
+  AND    status <> 'VALID'
+  ORDER BY 3;
+
+EXEC DBMS_UTILITY.compile_schema(schema => 'DW', compile_all => false);
+```
