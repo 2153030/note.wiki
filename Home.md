@@ -26,6 +26,14 @@ select * from all_scheduler_jobs
 ```
 * 查詢該schema下的排程
 * 如果有權限: dba_scheduler_jobs
+## 查看procedure內容
+```
+SELECT * FROM all_source WHERE name = 'SP_ETL9_REGULAR_BATCH' ORDER BY TYPE, LINE;
+```
+## 執行procedure
+```
+CALL "DW"."SP_STG1_DEPOSIT_RECORD"  (  0, 2 , '2020/04/06-00:00:00', '2020/04/14-00:00:00',0  );
+```
 ## 編譯失效，手動編譯
 ```
 SELECT object_name,
