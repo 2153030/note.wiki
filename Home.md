@@ -36,6 +36,8 @@ CALL "DW"."SP_STG1_DEPOSIT_RECORD"  (  0, 2 , '2020/04/06-00:00:00', '2020/04/14
 ```
 ## 編譯失效，手動編譯
 ```
+select * from all_objects where status != 'VALID'; --查詢失效物件
+
 SELECT object_name,
        object_type,
        CASE object_type 
