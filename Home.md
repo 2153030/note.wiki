@@ -15,7 +15,8 @@ Ref:
 result['SUM_BONUS_AMT'] = result['SUM_BONUS_AMT'].apply(lambda x: Decimal(str(x)))
 sum_bonus = result['SUM_BONUS_AMT'].sum().quantize(Decimal('.0001'),rounding= ROUND_HALF_UP)
 ```
-
+## dashboard
+https://www.datarevenue.com/en-blog/data-dashboarding-streamlit-vs-dash-vs-shiny-vs-voila
 Ref:
 1. https://docs.python.org/2/library/decimal.html
 ***
