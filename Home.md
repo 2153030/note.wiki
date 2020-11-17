@@ -36,6 +36,7 @@ CALL "DW"."SP_STG1_DEPOSIT_RECORD"  (  0, 2 , '2020/04/06-00:00:00', '2020/04/14
 ## 編譯失效，手動編譯
 ```
 select * from all_objects where status != 'VALID'; --查詢失效物件
+EXEC DBMS_UTILITY.compile_schema(schema => 'DW', compile_all => false);
 
 SELECT object_name,
        object_type,
@@ -50,8 +51,6 @@ SELECT object_name,
   WHERE  object_type IN ('TYPE','TYPE BODY','PACKAGE','PACKAGE BODY','FUNCTION','PROCEDURE','TRIGGER','VIEW','MATERIALIZED VIEW','SYNONYM')
   AND    status <> 'VALID'
   ORDER BY 3;
-
-EXEC DBMS_UTILITY.compile_schema(schema => 'DW', compile_all => false);
 ```
 ## dashboard
 https://www.datarevenue.com/en-blog/data-dashboarding-streamlit-vs-dash-vs-shiny-vs-voila
