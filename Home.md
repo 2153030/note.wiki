@@ -52,5 +52,16 @@ SELECT object_name,
   AND    status <> 'VALID'
   ORDER BY 3;
 ```
+## 刪除無用session
+先查詢V$SESSION，找到JOB的seeion
+抓出對應SID跟SERIAL#
+```
+select * from V$SESSION where OSUSER = 'peter.huang';
+select * from V$SESSION where OSUSER <> 'oracle';
+
+EXEC SYS.KILL_SESSION( SID , SERIAL# );
+ALTER SYSTEM KILL SESSION 'SID , SERIAL#';
+```
+***
 ## dashboard
 https://www.datarevenue.com/en-blog/data-dashboarding-streamlit-vs-dash-vs-shiny-vs-voila
