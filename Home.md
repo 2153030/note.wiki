@@ -62,6 +62,11 @@ select * from V$SESSION where OSUSER <> 'oracle';
 EXEC SYS.KILL_SESSION( SID , SERIAL# );
 ALTER SYSTEM KILL SESSION 'SID , SERIAL#';
 ```
+u can try  
+-- query current session  
+select username, sid, serial#, status from v$session where username='DW' and sid in (select sys_context('USERENV','SID') from dual);  
+-- kill session cmd  
+EXEC SYS.KILL_SESSION(SID,SERIAL);  
 ***
 ## dashboard
 https://www.datarevenue.com/en-blog/data-dashboarding-streamlit-vs-dash-vs-shiny-vs-voila
