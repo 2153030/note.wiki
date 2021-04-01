@@ -9,6 +9,7 @@ Ref:
 3. https://stackoverflow.com/questions/58992954/install-oracle-instant-client-into-docker-container-for-python-cx-oracle
 4. https://serverfault.com/questions/683605/docker-container-time-timezone-will-not-reflect-changes
 # Windows build docker備忘
+* 建一個資料夾
 * 依照 https://airflow.apache.org/docs/apache-airflow/stable/start/docker.html 步驟執行
 ***
 # Docker相關
