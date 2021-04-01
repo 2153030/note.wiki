@@ -9,3 +9,6 @@ Ref:
 3. https://stackoverflow.com/questions/58992954/install-oracle-instant-client-into-docker-container-for-python-cx-oracle
 4. https://serverfault.com/questions/683605/docker-container-time-timezone-will-not-reflect-changes
 ***
+# Docker相關
+1. [Exending the image](https://airflow.apache.org/docs/apache-airflow/stable/production-deployment.html#extending-the-image)
+2. [Best practices for writing Dockerfiles](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/)
