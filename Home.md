@@ -6,6 +6,10 @@ sum_bonus = result['SUM_BONUS_AMT'].sum().quantize(Decimal('.0001'),rounding= RO
 ```
 Ref:
 1. https://docs.python.org/2/library/decimal.html
+## 指定路徑安裝python package
+```
+pip install --target=C:\Users\peter.huang\Anaconda3\Lib\site-packages google-cloud-storage
+```
 ***
 # Oracle
 ## 查詢排程
