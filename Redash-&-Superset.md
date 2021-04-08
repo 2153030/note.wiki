@@ -1,5 +1,6 @@
 # 安裝摘要
 - 由於需要加入oracle，故會需要建立Dockerfile並重建image
+    - 建立image指令 ```docker build -t airflow_etl . --no-cache```
 - 需要注意連線編碼的問題，Redash寫在Dockerfile設定，Superset在連線介面設定時加參數
 
 # Redash docker install
