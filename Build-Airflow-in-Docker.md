@@ -1,3 +1,9 @@
+# 安裝步驟
+- 由於需要加入oracle，故會需要建立Dockerfile並重建image
+    - 移到目錄下
+    - 建立image指令 ```docker build -t airflow_etl . --no-cache```
+    - ```docker-compose up -d```
+
 # windows 10 + docker + Airflow + cx_Oracle 筆記
 * docker image 用 puckel/docker-airflow [2]
 * cx_Oracle 除了安裝 oracle-instantclient，必須 apt-get install -y libaio1[3]
