@@ -3,7 +3,8 @@
     - 移到目錄下
     - 建立image指令 ```docker build -t airflow_etl . --no-cache```
     - ```docker-compose up -d```
-
+# Ubuntu 環境檢查
+- 測試網域、port有沒有通：```nc -v [網域] [port number]```
 # windows 10 + docker + Airflow + cx_Oracle 筆記
 * docker image 用 puckel/docker-airflow [2]
 * cx_Oracle 除了安裝 oracle-instantclient，必須 apt-get install -y libaio1[3]
