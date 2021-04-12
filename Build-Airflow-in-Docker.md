@@ -1,15 +1,21 @@
 # 安裝步驟
 - 由於需要加入oracle，故會需要建立Dockerfile並重建image
-    - 移到目錄下
+    - 移到目錄下 ```git clone```
+    - 移到airflow_etl底下，建資料夾並給權限
     - 建立image指令 ```docker build -t airflow_etl . --no-cache```
     - ```docker-compose up -d```
+```
+建資料夾並給權限
+mkdir ./dags ./datas ./logs ./plugins
+echo -e "AIRFLOW_UID=$(id -u)\nAIRFLOW_GID=0" > .env
+```
+
 # Ubuntu 環境檢查
 - 測試網域、port有沒有通：```nc -v [網域] [port number]```
 # windows 10 + docker + Airflow + cx_Oracle 筆記
 * docker image 用 puckel/docker-airflow [2]
 * cx_Oracle 除了安裝 oracle-instantclient，必須 apt-get install -y libaio1[3]
 * 更改時區 ```ln -snf /usr/share/zoneinfo/Asia/Taipei /etc/localtime && echo Asia/Taipei > /etc/timezone```[4]
-
 Ref:
 1. http://intellectualgambols.blogspot.com/2017/09/how-to-run-airflow-in-windows-with.html
 2. https://github.com/puckel/docker-airflow
