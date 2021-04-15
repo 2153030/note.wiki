@@ -1,7 +1,7 @@
 # 安裝步驟
 - 由於需要加入oracle，故會需要建立Dockerfile並重建image
     - 移到/var/project/petter.huang目錄下 ```git clone Data_Lake_Airflow```
-    - 移到/var/project/petter.huang/Data_Lake_Airflow/airflow_etl/dags目錄下 ```git clone  Data_Lake_Airflow_configs```並改名```mv Data_Lake_Airflow_configs configs```
+    - git clone config ```git clone Data_Lake_Airflow_configs /var/project/petter.huang/Data_Lake_Airflow/airflow_etl/dags/configs```
     - 移到airflow_etl底下，建資料夾並給權限
     - 建立image指令 ```docker build -t airflow_etl . --no-cache```
     - ```docker-compose up -d```
