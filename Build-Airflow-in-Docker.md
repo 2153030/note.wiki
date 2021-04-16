@@ -7,7 +7,7 @@
     - ```docker-compose up -d```
 ```
 建資料夾並給權限
-mkdir ./dags ./datas ./logs ./plugins ./datas/lottery
+mkdir ./dags ./datas ./logs ./plugins
 echo -e "AIRFLOW_UID=$(id -u)\nAIRFLOW_GID=0" > .env
 ```
 
