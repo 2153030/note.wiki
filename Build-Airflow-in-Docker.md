@@ -10,6 +10,10 @@
 mkdir ./dags ./datas ./logs ./plugins
 echo -e "AIRFLOW_UID=$(id -u)\nAIRFLOW_GID=0" > .env
 ```
+- 重建image
+    - 移到airflow_etl底下，```docker-compose down```
+    - 建立image指令 ```docker build -t airflow_etl . --no-cache```
+    - 刪除REPOSITORY、TAG均為```<none>```之 IMAGE ID ```docker rmi IMAGE_ID```
 
 # Ubuntu 環境檢查
 - 測試網域、port有沒有通：```nc -v [網域] [port number]```
