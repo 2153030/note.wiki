@@ -1,6 +1,6 @@
 # 安裝步驟
 - 移到/var/project/petter.huang目錄下 ```git clone Data_Lake_Airflow```
-- git clone config 
+- git clone config  
     ```git clone Data_Lake_Airflow_configs /var/project/petter.huang/Data_Lake_Airflow/airflow_etl/dags/configs```
 - 移到airflow_etl底下，建資料夾並給權限  
     ```
