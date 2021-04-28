@@ -1,15 +1,15 @@
 # 安裝步驟
-- 由於需要加入oracle，故會需要建立Dockerfile並重建image
-    - 移到/var/project/petter.huang目錄下 ```git clone Data_Lake_Airflow```
-    - git clone config ```git clone Data_Lake_Airflow_configs /var/project/petter.huang/Data_Lake_Airflow/airflow_etl/dags/configs```
-    - 移到airflow_etl底下，建資料夾並給權限
+- 移到/var/project/petter.huang目錄下 ```git clone Data_Lake_Airflow```
+- git clone config ```git clone Data_Lake_Airflow_configs /var/project/petter.huang/Data_Lake_Airflow/airflow_etl/dags/configs```
+- 移到airflow_etl底下，建資料夾並給權限  
+    ```
+    mkdir ./dags ./datas ./logs ./plugins
+    echo -e "AIRFLOW_UID=$(id -u)\nAIRFLOW_GID=0" > .env
+    ```
+- 由於需要加入oracle，故需要建立Dockerfile並重建image
     - 建立image指令 ```docker build -t airflow_etl . --no-cache```
-    - ```docker-compose up -d```
-```
-建資料夾並給權限
-mkdir ./dags ./datas ./logs ./plugins
-echo -e "AIRFLOW_UID=$(id -u)\nAIRFLOW_GID=0" > .env
-```
+- ```docker-compose up -d```
+## 維護
 - 重建image
     - 移到airflow_etl底下，```docker-compose down```
     - 建立image指令 ```docker build -t airflow_etl . --no-cache```
