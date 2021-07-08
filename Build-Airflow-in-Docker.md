@@ -1,7 +1,37 @@
+# 關於這個project
+# gitlab project 說明
+* http://gitlab.yxunistar.com/DS/etl-airflow
+    1. 存放業務邏輯、dockerfile、docker-compose.yaml和oracle連線檔案
+    2. 假設是在"/opt" git clone，應該會有/opt/etl-airflow
+    3. 兩個分支：master、prod
+    4. 上版時機
+        1. dev環境：push到master分支
+        2. prod環境：merge到prod分支且帶tag
+* http://gitlab.yxunistar.com/DS/etl-airflow-config
+    1. 存放連線資訊、帳密等
+    2. 在"/opt/etl-airflow/airflow_etl/dags" git clone，且指定成configs
+    3. 兩個分支：master、prod (永遠不會merge)
+    4. 上版時機
+        1. dev環境：push到master分支
+        2. prod環境：push到prod分支
+* 按照安裝步驟安裝後，檔案目錄看起來會像這樣：
+    * /opt
+        * /etl-airflow (<- git etl-airflow)
+            * /airflow_etl
+                * /dags		
+                    * /configs (<- git etl-airflow-config)
+                    * /sql
+                    * .py們
+                * /datas
+                * /logs
+                * /plugins
+                * docker安裝擋們
+網域：uenvdev.com 測試, nuttli.com 正式。前面名稱: etl-airflow
 # 安裝步驟
-- 移到/var/project/petter.huang目錄下 ```git clone Data_Lake_Airflow```
-- git clone config  
-    ```git clone Data_Lake_Airflow_configs /var/project/petter.huang/Data_Lake_Airflow/airflow_etl/dags/configs```
+- 以 "gitlab project 說明"的路徑為例
+- 移到 /opt 目錄下 ```git clone [etl-airflow git路徑]```
+- clone config到指定路徑
+    ```git clone [etl-airflow-config git路徑] /opt/etl-airflow/airflow_etl/dags/configs```
 - 移到airflow_etl底下，建資料夾並給權限  
     ```
     mkdir ./dags ./datas ./logs ./plugins
@@ -9,13 +39,12 @@
     ```
 - 由於需要加入oracle，故需要建立Dockerfile並重建image
     - 建立image指令 ```docker build -t airflow_etl . --no-cache```
-- ```docker-compose up -d```
+- 啟動服務```docker-compose up -d```
 ## 維護
 - 重建image
     - 移到airflow_etl底下，```docker-compose down```
     - 建立image指令 ```docker build -t airflow_etl . --no-cache```
     - 刪除REPOSITORY、TAG均為```<none>```之 IMAGE ID ```docker rmi IMAGE_ID```
-
 # Ubuntu 環境檢查
 - 測試網域、port有沒有通：```nc -v [網域] [port number]```
 # windows 10 + docker + Airflow + cx_Oracle 筆記
