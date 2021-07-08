@@ -28,6 +28,7 @@
                 * docker安裝擋們
 網域：uenvdev.com 測試, nuttli.com 正式。前面名稱: etl-airflow
 # 安裝步驟
+- 目前是提供gitlab路徑給IT，並請IT協助建立server及jenkins自動上版
 - 以 "gitlab project 說明"的路徑為例
 - 移到 /opt 目錄下 ```git clone [etl-airflow git路徑]```
 - clone config到指定路徑
