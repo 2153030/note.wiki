@@ -1,4 +1,12 @@
 # 關於這個project
+* JIRA單
+    * https://jira.yxunistar.com/browse/UBPAY-28
+    * https://jira.yxunistar.com/browse/DS-683
+    * https://jira.yxunistar.com/browse/IT-6902
+* Airflow 正式環境網址：http://etl-airflow.nuttli.com
+* Jenkins 正式環境網址：http://jenkins.nuttli.com/view/DS/
+* Airflow 測試環境網址：http://etl-airflow.uenvdev.com
+* Jenkins 測試環境網址：http://jenkins.uenvdev.com/view/DS/
 # gitlab project 說明
 * http://gitlab.yxunistar.com/DS/etl-airflow
     1. 存放業務邏輯、dockerfile、docker-compose.yaml和oracle連線檔案
@@ -41,6 +49,11 @@
 - 由於需要加入oracle，故需要建立Dockerfile並重建image
     - 建立image指令 ```docker build -t airflow_etl . --no-cache```
 - 啟動服務```docker-compose up -d```
+## PROD JENKINS 自動上版步驟
+1. merge master to prod branch, no push
+2. add tag
+3. push commit with tags
+* tag rule:YYYYMMDD_需求單或異動簡述
 ## 維護
 - 重建image
     - 移到airflow_etl底下，```docker-compose down```
