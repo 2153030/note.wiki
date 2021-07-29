@@ -1,21 +1,12 @@
-# 關於這個project
-* JIRA單
-    * https://jira.yxunistar.com/browse/UBPAY-28
-    * https://jira.yxunistar.com/browse/DS-683
-    * https://jira.yxunistar.com/browse/IT-6902
-* Airflow 正式環境網址：http://etl-airflow.nuttli.com
-* Jenkins 正式環境網址：http://jenkins.nuttli.com/view/DS/
-* Airflow 測試環境網址：http://etl-airflow.uenvdev.com
-* Jenkins 測試環境網址：http://jenkins.uenvdev.com/view/DS/
 # gitlab project 說明
-* http://gitlab.yxunistar.com/DS/etl-airflow
+* /DS/etl-airflow
     1. 存放業務邏輯、dockerfile、docker-compose.yaml和oracle連線檔案
     2. 假設是在"/opt" git clone，應該會有/opt/etl-airflow
     3. 兩個分支：master、prod
     4. 上版時機
         1. dev環境：push到master分支
         2. prod環境：merge到prod分支且帶tag
-* http://gitlab.yxunistar.com/DS/etl-airflow-config
+* /DS/etl-airflow-config
     1. 存放連線資訊、帳密等
     2. 在"/opt/etl-airflow/airflow_etl/dags" git clone，且指定成configs
     3. 兩個分支：master、prod (永遠不會merge)
