@@ -1,0 +1,1 @@
+https://dev.to/project42/oracle-database-monitoring-using-grafana-d3b
